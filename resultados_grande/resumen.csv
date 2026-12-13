@@ -1,0 +1,5 @@
+comparacion,bloque1,bloque2,bloque3,bloque4,global
+"Mismo objetivo, misma arquitectura (otra semilla)",0.9652,0.9385,0.8393,0.7654,0.7839
+"Mismo objetivo, otra arquitectura",0.8097,0.7908,0.6992,0.5474,0.5601
+"Otro objetivo, misma arquitectura",0.6853,0.5764,0.4775,0.3454,0.3368
+"Otro objetivo, otra arquitectura",0.6494,0.5442,0.4321,0.2795,0.2597
