@@ -35,7 +35,7 @@ Desde la Terminal de tu Mac (cambia la IP por la de tu máquina):
 
 ```bash
 ssh azureuser@IP
-curl -sL https://raw.githubusercontent.com/xlupusxx/xlupusx/claude/project-thread-5jhxqy/redes_objetivos/nube/azure.sh | bash
+curl -sL https://raw.githubusercontent.com/xlupusxx/redes-objetivos/main/nube/azure.sh | bash
 ```
 
 La primera vez instala el controlador de NVIDIA y **reinicia** la máquina: espera un par de minutos,

@@ -3,15 +3,15 @@
 # (Azure, u otra nube con Ubuntu) y la compara con el cerebro del ratón y del mono.
 #
 # En la máquina, por SSH:
-#   curl -sL https://raw.githubusercontent.com/xlupusxx/xlupusx/claude/project-thread-5jhxqy/redes_objetivos/nube/azure.sh | bash
+#   curl -sL https://raw.githubusercontent.com/xlupusxx/redes-objetivos/main/nube/azure.sh | bash
 #
 # Se puede volver a correr cuantas veces sea: retoma desde los checkpoints.
 # El trabajo sigue aunque cierres la sesión SSH. Para ver cómo va:  tail -f ~/redes.log
 set -euo pipefail
 
-RAMA=claude/project-thread-5jhxqy
-REPO=https://github.com/xlupusxx/xlupusx.git
-DIR=$HOME/xlupusx
+RAMA=main
+REPO=https://github.com/xlupusxx/redes-objetivos.git
+DIR=$HOME/redes-objetivos
 
 if ! command -v nvidia-smi >/dev/null || ! nvidia-smi >/dev/null 2>&1; then
   echo ">> No hay controlador de NVIDIA. Lo instalo y reinicio la máquina."
@@ -39,7 +39,7 @@ fi
 
 cat > "$HOME/trabajo.sh" <<'EOF'
 set -e
-cd "$HOME/xlupusx/redes_objetivos"
+cd "$HOME/redes-objetivos"
 PY="$HOME/venv/bin/python"
 export ESCALA=grande
 echo "== Entrenamiento ($(date)) =="
