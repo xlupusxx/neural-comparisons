@@ -2,6 +2,7 @@
 # Entrena la escala grande en tandas de 25 min hasta que no quede nada por entrenar.
 # Cada tanda retoma desde checkpoints_grande/. Úsalo con la Mac despierta:
 #   caffeinate -d -i -s ./bucle_grande.sh
+# Usa .venv/bin/python de esta carpeta (o el que pongas en PY=...).
 # Bitácora: checkpoints_grande/entrenar_grande.log (la última tanda en ult_grande.log).
 cd "${0:A:h}"
 mkdir -p checkpoints_grande
@@ -10,7 +11,7 @@ ULT=checkpoints_grande/ult_grande.log
 fallos=0
 for i in $(seq 1 200); do
   echo "=== tanda $i $(date) ===" >> $LOG
-  ESCALA=grande ../.venv/bin/python entrenar.py --max-minutos 25 > $ULT 2>&1
+  ESCALA=grande "${PY:-.venv/bin/python}" entrenar.py --max-minutos 25 > $ULT 2>&1
   rc=$?
   cat $ULT >> $LOG
   echo "rc=$rc" >> $LOG

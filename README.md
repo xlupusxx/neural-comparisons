@@ -1,6 +1,6 @@
 # Redes con objetivos distintos: ¿aprenden lo mismo por dentro?
 
-Proyecto aparte del mapa de escritos (no usa nada de `src/`). Se entrenan varias redes
+Se entrenan varias redes
 neuronales que ven **las mismas imágenes** (CIFAR-10) pero cada una persigue un **objetivo
 distinto**, y eso se repite en **tres arquitecturas**. Luego se mide, capa por capa, qué tanto se
 parecen sus representaciones internas con CKA: dentro de cada arquitectura y entre arquitecturas.
@@ -30,8 +30,9 @@ Dentro de una arquitectura, lo que cambia entre objetivos es solo la cabeza que 
 ## Cómo correrlo
 
 ```bash
-cd redes_objetivos
-python -m venv .venv && source .venv/bin/activate     # o usa el .venv del repo
+git clone https://github.com/xlupusxx/redes-objetivos.git
+cd redes-objetivos
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 python entrenar.py --max-minutos 20   # repítelo hasta que diga que no falta nada
