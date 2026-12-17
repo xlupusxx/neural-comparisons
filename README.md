@@ -40,8 +40,8 @@ The code, file names and the report are in Spanish (*objetivo* = objective, *red
 ## How to run it
 
 ```bash
-git clone https://github.com/xlupusxx/redes-objetivos.git
-cd redes-objetivos
+git clone https://github.com/xlupusxx/neural-comparisons.git
+cd neural-comparisons
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
