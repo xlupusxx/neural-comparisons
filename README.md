@@ -1,9 +1,16 @@
 # Redes con objetivos distintos: ¿aprenden lo mismo por dentro?
 
-Se entrenan varias redes
-neuronales que ven **las mismas imágenes** (CIFAR-10) pero cada una persigue un **objetivo
-distinto**, y eso se repite en **tres arquitecturas**. Luego se mide, capa por capa, qué tanto se
-parecen sus representaciones internas con CKA: dentro de cada arquitectura y entre arquitecturas.
+Quise saber si redes neuronales que ven **las mismas imágenes** (CIFAR-10), pero que persiguen
+**objetivos distintos**, terminan aprendiendo lo mismo por dentro. Para eso entrené varias redes, una
+por objetivo, y repetí todo en **tres arquitecturas**. Después medí, capa por capa, qué tanto se
+parecen sus representaciones internas con CKA, dentro de cada arquitectura y entre arquitecturas, y
+al final las comparé con neuronas reales de ratón y de mono.
+
+> **Sobre cómo lo hice.** Este proyecto lo hice en colaboración con Claude (Anthropic), un asistente
+> de IA. Yo planteé la pregunta y las decisiones del experimento (qué objetivos, qué arquitecturas,
+> comparar con el cerebro, la escala grande) y corrí los entrenamientos en mi Mac. Claude escribió
+> buena parte del código y de los textos conmigo, y lo he ido revisando y estudiando pieza por pieza
+> para entenderlo a fondo.
 
 | Objetivo | Qué aprende a hacer | ¿Usa etiquetas? |
 |---|---|---|
@@ -14,8 +21,8 @@ parecen sus representaciones internas con CKA: dentro de cada arquitectura y ent
 | Rotación | adivinar si la imagen se giró 0, 90, 180 o 270° | no |
 | Contrastivo (SimCLR) | reconocer que dos recortes distorsionados vienen de la misma foto | no |
 
-Líneas base: cada objetivo se entrena con **dos semillas** (mismo objetivo, distinta
-inicialización: es el techo de parecido razonable) y hay dos **redes sin entrenar**.
+Líneas base: entrené cada objetivo con **dos semillas** (mismo objetivo, distinta
+inicialización: es el techo de parecido razonable) y agregué dos **redes sin entrenar**.
 
 | Arquitectura | Qué es | Parámetros |
 |---|---|---|
@@ -23,7 +30,7 @@ inicialización: es el techo de parecido razonable) y hay dos **redes sin entren
 | ResNet | mismos anchos y resoluciones, el doble de capas y con atajos residuales | 2.8 M |
 | ViT | Vision Transformer: parches de 4×4 (64 fichas), 8 bloques de atención, dimensión 192 | 3.6 M |
 
-De cada red se miden 5 capas a cuartos de su profundidad (`bloque1` a `bloque4`) más `global`, el
+De cada red medí 5 capas a cuartos de su profundidad (`bloque1` a `bloque4`) más `global`, el
 vector final. En el ViT, los bloques 1 a 4 son las salidas de sus bloques de atención 2, 4, 6 y 8.
 Dentro de una arquitectura, lo que cambia entre objetivos es solo la cabeza que va encima.
 
@@ -87,4 +94,4 @@ python graficas_cerebro.py
 * **Sonda lineal**: una regresión logística sobre cada capa (promediada espacialmente) para ver
   cuánta información de la clase hay ahí, aunque la red nunca haya visto etiquetas.
 
-Las figuras y conclusiones están en [`REPORTE.md`](REPORTE.md).
+Mis figuras y conclusiones están en [`REPORTE.md`](REPORTE.md).
