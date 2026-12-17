@@ -1,8 +1,12 @@
 # ¿Se parecen por dentro redes entrenadas con objetivos distintos?
 
-Corridas del 10 y 11 de diciembre de 2026 en una MacBook (GPU `mps`), con imágenes de CIFAR-10 (32×32).
-Seis objetivos, dos semillas por objetivo, más dos redes sin entrenar, en tres arquitecturas: 42 redes, 8 épocas
-cada una (ver [README](README.md)).
+Corrí estos experimentos el 10 y 11 de diciembre de 2026 en mi MacBook (GPU `mps`), con imágenes de CIFAR-10
+(32×32): seis objetivos, dos semillas por objetivo, más dos redes sin entrenar, en tres arquitecturas. Son 42
+redes, de 8 épocas cada una (ver [README](README.md)).
+
+> Hice este trabajo en colaboración con Claude (Anthropic), que me ayudó a escribir el código y a redactar
+> las partes 1 a 3 de este reporte a partir de los resultados. Las preguntas y las decisiones del experimento
+> son mías.
 
 * **Parte 1**: la CNN sola. ¿Qué tanto se parecen los objetivos entre sí?
 * **Parte 2**: CNN, ResNet y ViT. ¿Pesa más el objetivo o la arquitectura?
@@ -10,7 +14,7 @@ cada una (ver [README](README.md)).
 
 # Parte 1: una sola arquitectura (CNN)
 
-Las 12 redes de la CNN tardaron unos 20 minutos. El parecido se mide con CKA
+Las 12 redes de la CNN tardaron unos 20 minutos en entrenarse. Medí el parecido con CKA
 lineal sin sesgo sobre las mismas 2 000 imágenes de prueba: 1 significa la misma representación salvo
 rotaciones y escala, y 0 significa nada en común.
 
@@ -71,7 +75,7 @@ baja a 0.06 a 0.08.
 
 ![capa vs capa](figs/2_capa_vs_capa_cnn.png)
 
-Aquí se compara cada capa de cada red (filas) con cada capa de la red de clasificación (columnas). Sale
+Aquí comparo cada capa de cada red (filas) con cada capa de la red de clasificación (columnas). Sale
 algo que el mapa de la misma capa no mostraba:
 
 * **Las redes de reconstrucción nunca "se hacen profundas".** Todas sus capas, de la 1 a la 4, se parecen
@@ -116,9 +120,9 @@ hace falta saber si es un gato o un perro.
 
 # Parte 2: tres arquitecturas
 
-Las mismas 14 redes se entrenaron también en una **ResNet** (2.8 M parámetros: mismos anchos que la CNN, el
+Entrené las mismas 14 redes también en una **ResNet** (2.8 M parámetros: mismos anchos que la CNN, el
 doble de capas y atajos residuales) y en un **ViT** (Vision Transformer, 3.6 M parámetros: la imagen se corta
-en 64 parches y pasa por 8 bloques de atención, sin convoluciones). Las capas se comparan a la misma
+en 64 parches y pasa por 8 bloques de atención, sin convoluciones). Comparo las capas a la misma
 profundidad relativa: los bloques 1 a 4 son cuartos de cada red.
 
 | Objetivo | CNN | ResNet | ViT |
@@ -143,7 +147,7 @@ aprendió las seis tareas.
 | bloque 4 | 0.92 | 0.70 | 0.40 | 0.34 |
 | global | 0.93 | 0.68 | 0.36 | 0.29 |
 
-Esta es la respuesta más clara del experimento. **Dos redes con el mismo objetivo y arquitecturas distintas se
+Esta es la respuesta más clara de mi experimento. **Dos redes con el mismo objetivo y arquitecturas distintas se
 parecen mucho más (0.68 en la última capa) que dos redes con la misma arquitectura y objetivos distintos
 (0.36).** Una CNN y un ViT entrenados para clasificar se parecen más entre sí que una CNN que clasifica y
 una CNN que reconstruye. Lo que una red aprende por dentro depende sobre todo de para qué la entrenaste, y
@@ -156,7 +160,7 @@ más del doble (0.93 → 0.36).
 
 ![árbol](figs/5_arbol_redes.png)
 
-Agrupando las 21 redes (semilla 0) por parecido en la última capa, las ramas se forman por objetivo:
+Al agrupar las 21 redes (semilla 0) por parecido en la última capa, las ramas se forman por objetivo:
 clasificación de CNN, ResNet y ViT juntas; contrastivo de las tres juntas; rotación de CNN y ResNet juntas.
 Las dos familias de la Parte 1 se mantienen: arriba las que **distinguen** y abajo las que **reconstruyen**,
 que quedan cerca de las redes sin entrenar.
@@ -215,8 +219,8 @@ entrenar.
 
 # Parte 3: las redes frente al cerebro
 
-A las 42 redes se les mostraron las mismas imágenes que vieron dos animales mientras se registraban sus
-neuronas (en grises y reducidas a 32×32), y se comparó cada capa con cada área cerebral:
+A las 42 redes les mostré las mismas imágenes que vieron dos animales mientras se registraban sus
+neuronas (en grises y reducidas a 32×32), y comparé cada capa con cada área cerebral:
 
 * **Ratón**: [Allen Brain Observatory, Neuropixels](https://portal.brain-map.org/explore/circuits/visual-coding-neuropixels).
   4 sesiones, 1 548 neuronas del tálamo visual (LGN) y de seis áreas de la corteza visual (V1, LM, RL, AL, PM y
@@ -225,10 +229,10 @@ neuronas (en grises y reducidas a 32×32), y se comparó cada capa con cada áre
   88 sitios de V4 y 168 de IT, el área que reconoce objetos. Se usaron 1 280 imágenes de 8 categorías de
   objetos sobre fondos.
 
-La medida principal es **RSA**: se compara cómo ordena cada uno qué imágenes se parecen a cuáles. El resultado se
+Mi medida principal es **RSA**: comparo cómo ordena cada uno qué imágenes se parecen a cuáles. El resultado se
 divide entre el **techo de ruido**, es decir, cuánto se parece el cerebro a sí mismo entre dos mitades de las
 repeticiones. Los techos son altos (0.74 a 0.94), así que los datos son confiables. 1 sería una red tan parecida
-al cerebro como el cerebro a sí mismo.
+al cerebro como el cerebro a sí mismo. Usé datos públicos: yo no registré estas neuronas.
 
 ![mejor capa](figs/9_cerebro_mejor_capa_rsa.png)
 
@@ -267,7 +271,7 @@ RSA dividido entre el techo, en la mejor capa de cada red (promedio de semillas 
 
 * **Los valores absolutos son bajos**, sobre todo en el mono (0.10–0.20 del techo). Es lo esperado: las redes son
   chicas y ven imágenes de 32×32, y las del mono se grabaron a 256×256 con objetos pequeños dentro. La escala
-  grande (64×64 y redes del doble de ancho) va justamente a eso.
+  grande (64×64 y redes del doble de ancho) la hice justamente para eso.
 * **Las diferencias entre objetivos son pequeñas en el ratón** (0.25–0.41) y una red sin entrenar ya llega
   bastante lejos. El ratón tiene visión de baja resolución y menos jerárquica que la del mono, así que esto
   también es lo esperado.
@@ -282,7 +286,7 @@ versión con CKA en lugar de RSA está en `figs/9_cerebro_mejor_capa_cka.png`.
 
 * Son redes chicas (1.2 a 3.6 M de parámetros), de 8 épocas, y un solo conjunto de datos de 32×32. Las conclusiones
   son sobre este experimento, no sobre todas las redes. La escala grande (64×64, Tiny ImageNet, redes del doble de
-  ancho) está en camino.
+  ancho) ya la corrí; sus resultados están en `resultados_grande/` y `figs_grande/`.
 * Algunas ResNet tardaron 20 a 65 minutos en vez de 3 a 5, porque la GPU del Mac se frenaba cuando se apagaba la
   pantalla. No cambia los resultados, solo el tiempo.
 * Solo hay dos semillas por objetivo, así que no hay barras de error sobre la diagonal.
@@ -290,7 +294,7 @@ versión con CKA en lugar de RSA está en `figs/9_cerebro_mejor_capa_cka.png`.
   reconstrucción probablemente refleja que su capa final codifica sobre todo brillo y color promedio, algo
   muy estable entre entrenamientos. No es un error del cálculo: dos redes sin entrenar solo se parecen 0.43
   en esa capa, así que la medida no está saturada.
-* Pruebas naturales a continuación: más semillas, entrenar más épocas u otra medida (SVCCA o RSA).
+* Lo que probaría a continuación: más semillas, entrenar más épocas u otra medida (SVCCA o RSA).
 
 Los números completos están en [`resultados/`](resultados/): `cka.csv` (todos los pares red×capa),
 `resumen.csv`, `sonda_lineal.csv` y `entrenamiento.csv`.
